@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #1e293b;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            font-size: 14px;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar ul li:hover {
+            background: #334155;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .profit {
+            color: green;
+        }
+
+        .loss {
+            color: red;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: #1e293b;
+            color: white;
+            padding: 12px;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .buy {
+            color: green;
+            font-weight: bold;
+        }
+
+        .sell {
+            color: red;
+            font-weight: bold;
+        }
+
+        .market-watch {
+            margin-top: 25px;
+        }
+
+        .market-watch h2 {
+            margin-bottom: 15px;
+        }
+
+        .stock-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 15px;
+        }
+
+        .stock {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .stock h4 {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">📈 TradePro</div>
+        <div class="user-info">
+            Welcome, Trader | Balance: ₹5,00,000
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="sidebar">
+            <ul>
+                <li>Dashboard</li>
+                <li>Portfolio</li>
+                <li>Market Watch</li>
+                <li>Orders</li>
+                <li>Positions</li>
+                <li>Reports</li>
+                <li>Settings</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Investment</h3>
+                    <p>₹3,25,000</p>
+                </div>
+
+                <div class="card">
+                    <h3>Current Value</h3>
+                    <p>₹3,58,400</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Profit</h3>
+                    <p class="profit">+₹33,400</p>
+                </div>
+
+                <div class="card">
+                    <h3>Today's P&L</h3>
+                    <p class="profit">+₹4,250</p>
+                </div>
+            </div>
+
+            <h2>Recent Trades</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>RELIANCE</td>
+                        <td class="buy">BUY</td>
+                        <td>50</td>
+                        <td>₹2,950</td>
+                        <td>Executed</td>
+                    </tr>
+
+                    <tr>
+                        <td>TCS</td>
+                        <td class="sell">SELL</td>
+                        <td>20</td>
+                        <td>₹4,100</td>
+                        <td>Executed</td>
+                    </tr>
+
+                    <tr>
+                        <td>INFY</td>
+                        <td class="buy">BUY</td>
+                        <td>30</td>
+                        <td>₹1,620</td>
+                        <td>Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="market-watch">
+                <h2>Market Watch</h2>
+
+                <div class="stock-list">
+
+                    <div class="stock">
+                        <h4>NIFTY 50</h4>
+                        <p>24,850.35</p>
+                        <span class="profit">+0.85%</span>
+                    </div>
+
+                    <div class="stock">
+                        <h4>BANK NIFTY</h4>
+                        <p>56,120.20</p>
+                        <span class="profit">+1.12%</span>
+                    </div>
+
+                    <div class="stock">
+                        <h4>SENSEX</h4>
+                        <p>81,450.75</p>
+                        <span class="profit">+0.78%</span>
+                    </div>
+
+                    <div class="stock">
+                        <h4>FINNIFTY</h4>
+                        <p>25,320.10</p>
+                        <span class="loss">-0.20%</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
